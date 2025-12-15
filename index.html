@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المتحف الديدكتيكي الرقمي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--gold:#C9A227;--dark:#1A1A2E;--blue:#16213E;--teal:#0F3460;--emerald:#1B4D3E;--light:#F5F5F5;--glass:rgba(255,255,255,0.08);--border:rgba(255,255,255,0.18)}
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Tajawal',sans-serif;background:var(--dark);color:var(--light);line-height:1.8;overflow-x:hidden}
+        .bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 20% 20%,rgba(201,162,39,0.15),transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(15,52,96,0.3),transparent 50%),linear-gradient(var(--dark),var(--blue),var(--dark))}
+        header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(26,26,46,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1rem 2rem}
+        nav{display:flex;justify-content:space-between;align-items:center;max-width:1400px;margin:0 auto;flex-wrap:wrap;gap:1rem}
+        .logo{display:flex;align-items:center;gap:1rem}
+        .logo-icon{width:50px;height:50px;background:linear-gradient(135deg,var(--gold),#E8D59E);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 15px rgba(201,162,39,0.3)}
+        .logo-text{font-family:'Amiri',serif;font-size:1.4rem;font-weight:700;color:var(--gold)}
+        .nav-links{display:flex;gap:1.5rem;list-style:none;flex-wrap:wrap}
+        .nav-links a{color:var(--light);text-decoration:none;font-weight:500;padding:0.5rem 1rem;border-radius:8px;transition:0.3s}
+        .nav-links a:hover{color:var(--gold);background:var(--glass)}
+        .controls{display:flex;gap:0.5rem}
+        .ctrl-btn{background:var(--glass);border:1px solid var(--border);color:var(--light);padding:0.5rem 1rem;border-radius:8px;cursor:pointer;font-family:'Tajawal';transition:0.3s}
+        .ctrl-btn:hover{background:var(--gold);color:var(--dark)}
+        .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:8rem 2rem 4rem;text-align:center}
+        .hero-content{max-width:900px}
+        .badge{display:inline-block;background:linear-gradient(135deg,var(--emerald),var(--teal));padding:0.5rem 1.5rem;border-radius:50px;font-size:0.9rem;margin-bottom:2rem}
+        h1{font-family:'Amiri',serif;font-size:clamp(2.5rem,6vw,4rem);line-height:1.3;margin-bottom:1.5rem;background:linear-gradient(135deg,var(--gold),#E8D59E);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .subtitle{font-size:1.3rem;color:rgba(255,255,255,0.8);margin-bottom:1rem}
+        .desc{font-size:1.1rem;color:rgba(255,255,255,0.7);margin-bottom:3rem;line-height:2}
+        .btns{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
+        .btn-p{background:linear-gradient(135deg,var(--gold),#E8D59E);color:var(--dark);padding:1rem 2.5rem;border-radius:50px;font-weight:700;font-size:1.1rem;border:none;cursor:pointer;font-family:'Tajawal';box-shadow:0 4px 20px rgba(201,162,39,0.3);transition:0.3s}
+        .btn-p:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(201,162,39,0.4)}
+        .btn-s{background:transparent;color:var(--light);padding:1rem 2.5rem;border-radius:50px;font-size:1.1rem;border:2px solid var(--border);cursor:pointer;font-family:'Tajawal';transition:0.3s}
+        .btn-s:hover{border-color:var(--gold);color:var(--gold)}
+        .stats{padding:4rem 2rem;background:var(--glass);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+        .stats-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2rem}
+        .stat{text-align:center;padding:1.5rem}
+        .stat-num{font-size:2.5rem;font-weight:800;color:var(--gold);font-family:'Amiri',serif}
+        .stat-label{font-size:0.95rem;color:rgba(255,255,255,0.7);margin-top:0.5rem}
+        section{padding:5rem 2rem}
+        .sec-head{text-align:center;margin-bottom:3rem}
+        .sec-head h2{font-family:'Amiri',serif;font-size:clamp(2rem,4vw,2.8rem);color:var(--gold);margin-bottom:1rem}
+        .sec-head p{font-size:1.1rem;color:rgba(255,255,255,0.7);max-width:700px;margin:0 auto}
+        .grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+        .card{background:var(--glass);border:1px solid var(--border);border-radius:24px;padding:2rem;transition:0.4s;overflow:hidden}
+        .card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 20px 40px rgba(201,162,39,0.15)}
+        .icon{width:60px;height:60px;background:linear-gradient(135deg,var(--teal),var(--emerald));border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin-bottom:1.5rem}
+        .card h3{font-family:'Amiri',serif;font-size:1.4rem;color:var(--gold);margin-bottom:1rem}
+        .card p{color:rgba(255,255,255,0.8);line-height:1.9}
+        .hall-img{height:180px;border-radius:24px 24px 0 0;margin:-2rem -2rem 1.5rem;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+        .h-lang{background:linear-gradient(135deg,#1B4D3E,#0F3460)}
+        .h-math{background:linear-gradient(135deg,#4A1942,#16213E)}
+        .h-sci{background:linear-gradient(135deg,#0F3460,#1A1A2E)}
+        .h-med{background:linear-gradient(135deg,#5C2018,#1A1A2E)}
+        .h-act{background:linear-gradient(135deg,#1A4731,#16213E)}
+        .h-res{background:linear-gradient(135deg,#2C1810,#16213E)}
+        .hall-title{font-family:'Amiri',serif;font-size:1.4rem;color:var(--gold);margin-bottom:0.5rem}
+        .hall-sub{font-size:0.85rem;color:rgba(255,255,255,0.6);margin-bottom:1rem}
+        .hall-desc{color:rgba(255,255,255,0.8);font-size:0.95rem;line-height:1.7;margin-bottom:1rem}
+        .tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+        .tag{background:rgba(201,162,39,0.2);color:var(--gold);padding:0.3rem 0.8rem;border-radius:20px;font-size:0.8rem}
+        .demo-sec{background:linear-gradient(transparent,rgba(15,52,96,0.15),transparent)}
+        .demo-box{max-width:900px;margin:0 auto;background:var(--glass);border:1px solid var(--border);border-radius:24px;padding:2rem}
+        .tabs{display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;justify-content:center}
+        .tab{background:transparent;border:1px solid var(--border);color:var(--light);padding:0.8rem 1.5rem;border-radius:25px;cursor:pointer;font-family:'Tajawal';font-size:1rem;transition:0.3s}
+        .tab.active,.tab:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+        .demo{display:none;text-align:center}
+        .demo.active{display:block;animation:fadeIn 0.5s}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        .word-box{background:rgba(0,0,0,0.3);border-radius:20px;padding:2rem;margin:1rem 0}
+        .word-disp{font-family:'Amiri',serif;font-size:3rem;color:var(--gold);margin-bottom:1rem;min-height:60px;letter-spacing:0.1em}
+        .word-mean{font-size:1.1rem;color:rgba(255,255,255,0.7);margin-bottom:1.5rem}
+        .letters{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center;margin-bottom:1.5rem}
+        .let-btn{width:45px;height:45px;background:var(--teal);border:2px solid var(--border);color:var(--light);font-family:'Amiri',serif;font-size:1.4rem;border-radius:10px;cursor:pointer;transition:0.3s}
+        .let-btn:hover{background:var(--gold);color:var(--dark);transform:scale(1.1)}
+        .let-btn.sel{background:var(--gold);color:var(--dark)}
+        .actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+        .act-btn{background:var(--glass);border:1px solid var(--border);color:var(--light);padding:0.7rem 1.3rem;border-radius:12px;cursor:pointer;font-family:'Tajawal';transition:0.3s}
+        .act-btn:hover{background:var(--emerald)}
+        .feedback{margin-top:1.5rem;padding:1.5rem;border-radius:12px;display:none}
+        .feedback.show{display:block}
+        .feedback.ok{background:rgba(39,174,96,0.2);border:1px solid #27AE60}
+        .feedback.err{background:rgba(231,76,60,0.2);border:1px solid #E74C3C}
+        .pizza-box{width:180px;height:180px;margin:0 auto 1.5rem}
+        .pizza-svg{width:100%;height:100%}
+        .slice{fill:#E8B84A;stroke:#8B4513;stroke-width:2;cursor:pointer;transition:0.3s}
+        .slice:hover{filter:brightness(1.2)}
+        .slice.sel{fill:#FF6B35}
+        .frac-disp{margin:1.5rem 0}
+        .frac-num{font-size:2.5rem;font-family:'Amiri',serif;color:var(--gold)}
+        .frac-line{width:60px;height:3px;background:var(--light);margin:0.3rem auto}
+        .frac-txt{font-size:1rem;color:rgba(255,255,255,0.7);margin-top:1rem}
+        .frac-ctrl{display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+        .water{position:relative;width:100%;max-width:500px;height:280px;margin:0 auto 1.5rem;background:linear-gradient(#87CEEB 0%,#87CEEB 55%,#228B22 55%,#228B22 65%,#8B4513 65%);border-radius:16px;overflow:hidden}
+        .sun{position:absolute;top:15px;right:20px;width:50px;height:50px;background:#FFD700;border-radius:50%;box-shadow:0 0 30px #FFD700;animation:glow 2s infinite alternate}
+        @keyframes glow{from{box-shadow:0 0 30px #FFD700}to{box-shadow:0 0 50px #FFA500}}
+        .cloud{position:absolute;top:25px;left:40px;width:80px;height:30px;background:#fff;border-radius:15px;opacity:0.9}
+        .cloud::before,.cloud::after{content:'';position:absolute;background:#fff;border-radius:50%}
+        .cloud::before{width:40px;height:40px;top:-20px;left:12px}
+        .cloud::after{width:30px;height:30px;top:-15px;right:12px}
+        .drops{position:absolute;top:65px;left:50px;width:60px;height:80px}
+        .drop{position:absolute;width:3px;height:12px;background:linear-gradient(transparent,#4169E1);border-radius:50%;animation:rain 1s infinite}
+        .drop:nth-child(1){left:8px}
+        .drop:nth-child(2){left:24px;animation-delay:0.2s}
+        .drop:nth-child(3){left:40px;animation-delay:0.4s}
+        @keyframes rain{0%{transform:translateY(0);opacity:1}100%{transform:translateY(80px);opacity:0}}
+        .lake{position:absolute;bottom:35%;left:8%;width:30%;height:18%;background:linear-gradient(#4169E1,#1E90FF);border-radius:40% 40% 0 0}
+        .arrows{position:absolute;bottom:53%;left:12%;display:flex;gap:15px}
+        .arr{font-size:1.5rem;color:rgba(255,255,255,0.7);animation:evap 2s infinite}
+        @keyframes evap{0%,100%{transform:translateY(0);opacity:0.5}50%{transform:translateY(-15px);opacity:1}}
+        .cycle-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+        .cyc-btn{background:var(--glass);padding:0.6rem 1.2rem;border-radius:12px;border:1px solid var(--border);cursor:pointer;transition:0.3s;color:var(--light)}
+        .cyc-btn:hover,.cyc-btn.active{background:var(--gold);color:var(--dark)}
+        .cycle-info{padding:1.2rem;background:rgba(0,0,0,0.3);border-radius:12px;min-height:70px}
+        .path-sec{background:linear-gradient(transparent,rgba(27,77,62,0.1),transparent)}
+        .path-box{max-width:900px;margin:0 auto}
+        .path{position:relative;padding:2rem 0}
+        .path-line{position:absolute;top:0;bottom:0;right:25px;width:4px;background:linear-gradient(var(--gold),var(--teal),var(--emerald));border-radius:2px}
+        .step{display:flex;align-items:flex-start;margin-bottom:2.5rem;position:relative;padding-right:70px}
+        .step-box{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:1.5rem;flex:1;transition:0.3s}
+        .step-box:hover{border-color:var(--gold);transform:translateX(-5px)}
+        .step-num{position:absolute;right:0;top:0;width:50px;height:50px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2rem;color:var(--dark)}
+        .step-title{font-family:'Amiri',serif;font-size:1.2rem;color:var(--gold);margin-bottom:0.6rem}
+        .step-desc{color:rgba(255,255,255,0.8);line-height:1.7;font-size:0.95rem}
+        .inc-card{text-align:center}
+        .inc-icon{width:70px;height:70px;background:linear-gradient(135deg,var(--teal),var(--emerald));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1.5rem}
+        .tech-sec{background:var(--glass);border-top:1px solid var(--border)}
+        .tech-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+        .tech{background:rgba(0,0,0,0.3);border-radius:14px;padding:1.2rem;display:flex;align-items:center;gap:1rem;transition:0.3s}
+        .tech:hover{transform:translateX(-5px);background:rgba(201,162,39,0.1)}
+        .tech-icon{width:45px;height:45px;background:var(--teal);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+        .tech h4{color:var(--gold);margin-bottom:0.2rem;font-size:0.95rem}
+        .tech p{font-size:0.85rem;color:rgba(255,255,255,0.6)}
+        footer{background:var(--dark);border-top:1px solid var(--border);padding:3rem 2rem 1.5rem}
+        .foot-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem}
+        .foot-brand{max-width:280px}
+        .foot-brand h3{font-family:'Amiri',serif;font-size:1.3rem;color:var(--gold);margin-bottom:0.8rem}
+        .foot-brand p{color:rgba(255,255,255,0.6);line-height:1.6;font-size:0.9rem}
+        .foot-links h4{color:var(--light);margin-bottom:1rem;font-size:1rem}
+        .foot-links ul{list-style:none}
+        .foot-links li{margin-bottom:0.6rem}
+        .foot-links a{color:rgba(255,255,255,0.6);text-decoration:none;transition:0.3s;font-size:0.9rem}
+        .foot-links a:hover{color:var(--gold)}
+        .foot-bottom{max-width:1200px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--border);text-align:center;color:rgba(255,255,255,0.5);font-size:0.85rem}
+        .high-c{--gold:#FFD700;--light:#FFF;--glass:rgba(0,0,0,0.9)}
+        .large-t{font-size:120%}
+        @media(max-width:768px){.nav-links{display:none}.path-line{right:15px}.step{padding-right:50px}.step-num{width:40px;height:40px;font-size:1rem}}
+    </style>
+</head>
+<body>
+<div class="bg"></div>
+<header>
+    <nav>
+        <div class="logo"><div class="logo-icon">🏛️</div><span class="logo-text">المتحف الديدكتيكي</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#vision">الرؤية</a></li>
+            <li><a href="#halls">القاعات</a></li>
+            <li><a href="#demo">التجربة</a></li>
+            <li><a href="#path">المسار</a></li>
+            <li><a href="#inc">الدامجة</a></li>
+        </ul>
+        <div class="controls">
+            <button class="ctrl-btn" onclick="document.body.classList.toggle('high-c')">⚫</button>
+            <button class="ctrl-btn" onclick="document.body.classList.toggle('large-t')">أ+</button>
+        </div>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="badge">🎓 تجربة تعليمية مبتكرة</span>
+        <h1>المتحف الديدكتيكي الرقمي</h1>
+        <p class="subtitle">Musée Didactique Numérique</p>
+        <p class="desc">فضاء رقمي تفاعلي يُحوّل المعرفة المدرسية إلى تجربة حية، حيث يصبح المتعلم مستكشفاً والأستاذ مُلهَماً والباحث متأملاً.</p>
+        <div class="btns">
+            <button class="btn-p" onclick="document.getElementById('halls').scrollIntoView({behavior:'smooth'})">🚀 ابدأ الجولة</button>
+            <button class="btn-s" onclick="document.getElementById('vision').scrollIntoView({behavior:'smooth'})">📖 تعرّف أكثر</button>
+        </div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stats-grid">
+        <div class="stat"><span class="stat-num">٦</span><span class="stat-label">قاعات افتراضية</span></div>
+        <div class="stat"><span class="stat-num">٥٠+</span><span class="stat-label">نشاط تفاعلي</span></div>
+        <div class="stat"><span class="stat-num">٣</span><span class="stat-label">لغات مدعومة</span></div>
+        <div class="stat"><span class="stat-num">∞</span><span class="stat-label">فرص للاكتشاف</span></div>
+    </div>
+</section>
+
+<section id="vision">
+    <div class="sec-head"><h2>الرؤية والرسالة</h2><p>نؤمن بأن المعرفة تُكتشف ولا تُلقَّن، وأن التعلم رحلة ممتعة</p></div>
+    <div class="grid">
+        <div class="card"><div class="icon">🎯</div><h3>الرؤية</h3><p>إعادة تشكيل العلاقة بين المتعلم والمعرفة المدرسية، من خلال فضاء رقمي يُحاكي سحر المتاحف الحقيقية.</p></div>
+        <div class="card"><div class="icon">💡</div><h3>الرسالة</h3><p>توظيف مبادئ التعلم بالمتحف في صيغة رقمية تفاعلية، لنقدم مرجعاً حياً للممارسة البيداغوجية.</p></div>
+        <div class="card"><div class="icon">🔬</div><h3>المفهوم الديدكتيكي</h3><p>يستند المتحف إلى التقاطع بين علم المتاحف والديدكتيك والتقنية الرقمية.</p></div>
+        <div class="card"><div class="icon">📚</div><h3>الأهداف البيداغوجية</h3><p>تحويل المفاهيم المجردة إلى تجارب محسوسة، وتنمية مهارات التفكير العلمي.</p></div>
+    </div>
+</section>
+
+<section id="halls">
+    <div class="sec-head"><h2>قاعات المتحف</h2><p>ست قاعات افتراضية تُغطي المجالات الأساسية للتعلم</p></div>
+    <div class="grid">
+        <div class="card"><div class="hall-img h-lang">📝</div><h3 class="hall-title">قاعة اللغات</h3><p class="hall-sub">العربية • الأمازيغية • الفرنسية</p><p class="hall-desc">استكشف جماليات اللغة من خلال بناء الكلمات والجمل.</p><div class="tags"><span class="tag">القراءة</span><span class="tag">الكتابة</span><span class="tag">التراكيب</span></div></div>
+        <div class="card"><div class="hall-img h-math">🔢</div><h3 class="hall-title">قاعة الرياضيات</h3><p class="hall-sub">الأعداد • الهندسة • القياس</p><p class="hall-desc">العب مع الأعداد والأشكال، اقطع البيتزا لتفهم الكسور.</p><div class="tags"><span class="tag">الكسور</span><span class="tag">الأشكال</span><span class="tag">الحساب</span></div></div>
+        <div class="card"><div class="hall-img h-sci">🔬</div><h3 class="hall-title">قاعة العلوم</h3><p class="hall-sub">الطبيعة • الجسم • المادة</p><p class="hall-desc">شاهد دورة الماء أمام عينيك وأجرِ تجارب علمية آمنة.</p><div class="tags"><span class="tag">دورة الماء</span><span class="tag">النباتات</span><span class="tag">التجارب</span></div></div>
+        <div class="card"><div class="hall-img h-med">🎬</div><h3 class="hall-title">قاعة الوسائط</h3><p class="hall-sub">صور • فيديو • صوت</p><p class="hall-desc">مكتبة رقمية غنية بالموارد المرئية والسمعية.</p><div class="tags"><span class="tag">أفلام</span><span class="tag">أناشيد</span><span class="tag">صور</span></div></div>
+        <div class="card"><div class="hall-img h-act">🎮</div><h3 class="hall-title">قاعة الأنشطة</h3><p class="hall-sub">ألعاب • محاكاة • مشاريع</p><p class="hall-desc">ورشة عمل رقمية للتجريب والاكتشاف.</p><div class="tags"><span class="tag">ألعاب</span><span class="tag">محاكاة</span><span class="tag">تحديات</span></div></div>
+        <div class="card"><div class="hall-img h-res">📊</div><h3 class="hall-title">قاعة الباحثين</h3><p class="hall-sub">دراسات • تحليلات • نماذج</p><p class="hall-desc">فضاء مخصص للأساتذة والباحثين.</p><div class="tags"><span class="tag">جذاذات</span><span class="tag">وضعيات</span><span class="tag">تقويم</span></div></div>
+    </div>
+</section>
+
+<section class="demo-sec" id="demo">
+    <div class="sec-head"><h2>جرّب بنفسك</h2><p>نماذج تفاعلية من داخل قاعات المتحف</p></div>
+    <div class="demo-box">
+        <div class="tabs">
+            <button class="tab active" onclick="showD('lang',this)">🔤 اللغة</button>
+            <button class="tab" onclick="showD('math',this)">🔢 الرياضيات</button>
+            <button class="tab" onclick="showD('sci',this)">🔬 العلوم</button>
+        </div>
+        <div class="demo active" id="d-lang">
+            <h3 style="color:var(--gold);font-family:'Amiri';font-size:1.4rem;margin-bottom:0.8rem">🏗️ ورشة بناء الكلمات</h3>
+            <p style="color:rgba(255,255,255,0.7);margin-bottom:1.5rem">اختر الحروف لتكوين كلمة</p>
+            <div class="word-box">
+                <div class="word-disp" id="wDisp">ـــ</div>
+                <div class="word-mean" id="wMean">اختر الحروف لتكوين كلمة</div>
+                <div class="letters" id="letters"></div>
+                <div class="actions">
+                    <button class="act-btn" onclick="clearW()">🗑️ مسح</button>
+                    <button class="act-btn" onclick="checkW()">✓ تحقق</button>
+                    <button class="act-btn" onclick="newL()">🔄 جديد</button>
+                </div>
+            </div>
+            <div class="feedback" id="wFeed"></div>
+        </div>
+        <div class="demo" id="d-math">
+            <h3 style="color:var(--gold);font-family:'Amiri';font-size:1.4rem;margin-bottom:0.8rem">🍕 فهم الكسور</h3>
+            <p style="color:rgba(255,255,255,0.7);margin-bottom:1.5rem">انقر على أجزاء البيتزا</p>
+            <div class="word-box">
+                <div class="pizza-box"><svg class="pizza-svg" viewBox="0 0 200 200" id="pizza"></svg></div>
+                <div class="frac-disp"><div class="frac-num" id="num">٠</div><div class="frac-line"></div><div class="frac-num" id="den">٨</div><div class="frac-txt" id="fTxt">لم تختر أي جزء</div></div>
+                <div class="frac-ctrl">
+                    <button class="act-btn" onclick="resetP()">🔄 إعادة</button>
+                    <button class="act-btn" onclick="makeP(4)">٤</button>
+                    <button class="act-btn" onclick="makeP(6)">٦</button>
+                    <button class="act-btn" onclick="makeP(8)">٨</button>
+                </div>
+            </div>
+        </div>
+        <div class="demo" id="d-sci">
+            <h3 style="color:var(--gold);font-family:'Amiri';font-size:1.4rem;margin-bottom:0.8rem">💧 دورة الماء</h3>
+            <p style="color:rgba(255,255,255,0.7);margin-bottom:1.5rem">انقر على المراحل</p>
+            <div class="word-box">
+                <div class="water">
+                    <div class="sun"></div>
+                    <div class="cloud"></div>
+                    <div class="drops"><div class="drop"></div><div class="drop"></div><div class="drop"></div></div>
+                    <div class="lake"></div>
+                    <div class="arrows"><span class="arr">↑</span><span class="arr">↑</span><span class="arr">↑</span></div>
+                </div>
+                <div class="cycle-btns">
+                    <button class="cyc-btn" onclick="showC('evap',this)">☀️ التبخر</button>
+                    <button class="cyc-btn" onclick="showC('cond',this)">☁️ التكاثف</button>
+                    <button class="cyc-btn" onclick="showC('prec',this)">🌧️ التساقط</button>
+                    <button class="cyc-btn" onclick="showC('coll',this)">🌊 التجمع</button>
+                </div>
+                <div class="cycle-info" id="cInfo">انقر على مرحلة</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="path-sec" id="path">
+    <div class="path-box">
+        <div class="sec-head"><h2>مسار المتعلم</h2><p>رحلة تعليمية من الاستكشاف إلى الإتقان</p></div>
+        <div class="path">
+            <div class="path-line"></div>
+            <div class="step"><div class="step-num">١</div><div class="step-box"><h3 class="step-title">🚪 الاستقبال</h3><p class="step-desc">شاشة ترحيبية واختيار المستوى واللغة.</p></div></div>
+            <div class="step"><div class="step-num">٢</div><div class="step-box"><h3 class="step-title">🗺️ الاستكشاف</h3><p class="step-desc">حرية التجول بين القاعات.</p></div></div>
+            <div class="step"><div class="step-num">٣</div><div class="step-box"><h3 class="step-title">🎯 التفاعل</h3><p class="step-desc">أنشطة تفاعلية في كل معروضة.</p></div></div>
+            <div class="step"><div class="step-num">٤</div><div class="step-box"><h3 class="step-title">📝 التقويم</h3><p class="step-desc">اختبارات قصيرة مع تغذية راجعة.</p></div></div>
+            <div class="step"><div class="step-num">٥</div><div class="step-box"><h3 class="step-title">🏆 التتويج</h3><p class="step-desc">شهادات وشارات إنجاز.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section id="inc">
+    <div class="sec-head"><h2>التربية الدامجة</h2><p>متحف للجميع يُراعي الفروق الفردية</p></div>
+    <div class="grid">
+        <div class="card inc-card"><div class="inc-icon">🎚️</div><h3>تعدد المستويات</h3><p>ثلاثة مستويات صعوبة لكل نشاط.</p></div>
+        <div class="card inc-card"><div class="inc-icon">🌐</div><h3>تعدد اللغات</h3><p>العربية والأمازيغية والفرنسية.</p></div>
+        <div class="card inc-card"><div class="inc-icon">🔊</div><h3>الدعم الصوتي</h3><p>قراءة صوتية مع التحكم بالسرعة.</p></div>
+        <div class="card inc-card"><div class="inc-icon">👁️</div><h3>التباين البصري</h3><p>ضبط الألوان وحجم الخط.</p></div>
+        <div class="card inc-card"><div class="inc-icon">⏱️</div><h3>بدون ضغط زمني</h3><p>إيقاف واستئناف في أي وقت.</p></div>
+        <div class="card inc-card"><div class="inc-icon">💡</div><h3>تلميحات ذكية</h3><p>مساعدة تدريجية دون إعطاء الإجابة.</p></div>
+    </div>
+</section>
+
+<section class="tech-sec" id="tech">
+    <div class="sec-head"><h2>الجانب التقني</h2><p>بنية حديثة قابلة للتطوير</p></div>
+    <div class="tech-grid">
+        <div class="tech"><div class="tech-icon">⚛️</div><div><h4>React / Next.js</h4><p>واجهات تفاعلية</p></div></div>
+        <div class="tech"><div class="tech-icon">🎨</div><div><h4>CSS3 & Animations</h4><p>تصميم جذاب</p></div></div>
+        <div class="tech"><div class="tech-icon">📱</div><div><h4>Responsive</h4><p>جميع الأجهزة</p></div></div>
+        <div class="tech"><div class="tech-icon">🗄️</div><div><h4>Firebase</h4><p>تخزين البيانات</p></div></div>
+        <div class="tech"><div class="tech-icon">🤖</div><div><h4>AI Integration</h4><p>ذكاء اصطناعي</p></div></div>
+        <div class="tech"><div class="tech-icon">📊</div><div><h4>Analytics</h4><p>تتبع التعلم</p></div></div>
+        <div class="tech"><div class="tech-icon">🔒</div><div><h4>Security</h4><p>حماية البيانات</p></div></div>
+        <div class="tech"><div class="tech-icon">☁️</div><div><h4>Cloud</h4><p>استضافة سحابية</p></div></div>
+    </div>
+</section>
+
+<footer>
+    <div class="foot-grid">
+        <div class="foot-brand"><h3>🏛️ المتحف الديدكتيكي</h3><p>مشروع تربوي لتحويل المعرفة إلى تجربة تفاعلية.</p></div>
+        <div class="foot-links"><h4>روابط</h4><ul><li><a href="#vision">الرؤية</a></li><li><a href="#halls">القاعات</a></li><li><a href="#demo">التجربة</a></li></ul></div>
+        <div class="foot-links"><h4>للمستخدمين</h4><ul><li><a href="#">دليل المتعلم</a></li><li><a href="#">دليل الأستاذ</a></li><li><a href="#">الدعم</a></li></ul></div>
+        <div class="foot-links"><h4>تواصل</h4><ul><li><a href="#">البريد</a></li><li><a href="#">اقتراحات</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><p>© 2024 المتحف الديدكتيكي الرقمي</p></div>
+</footer>
+
+<script>
+const L=['ا','ب','ت','ث','ج','ح','خ','د','ر','س','ش','ص','ط','ع','ف','ق','ك','ل','م','ن','هـ','و','ي'];
+const W={'كتاب':'نقرأ فيه','قلم':'أداة كتابة','باب':'نفتحه','بيت':'مسكن','شمس':'نجم','قمر':'ينير الليل','ماء':'سائل الحياة','ورد':'زهرة','نار':'تشتعل','علم':'معرفة','كلب':'حيوان','سمك':'في الماء'};
+let cW='',sS=[],pS=8;
+const toA=n=>n.toString().split('').map(d=>'٠١٢٣٤٥٦٧٨٩'[+d]).join('');
+
+function showD(t,b){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.demo').forEach(x=>x.classList.remove('active'));document.getElementById('d-'+t).classList.add('active')}
+
+function newL(){const c=document.getElementById('letters');c.innerHTML='';[...L].sort(()=>Math.random()-0.5).slice(0,10).forEach(l=>{const b=document.createElement('button');b.className='let-btn';b.textContent=l;b.onclick=function(){cW+=l;document.getElementById('wDisp').textContent=cW;this.classList.add('sel');document.getElementById('wMean').textContent='استمر...';document.getElementById('wFeed').classList.remove('show')};c.appendChild(b)});clearW()}
+function clearW(){cW='';document.getElementById('wDisp').textContent='ـــ';document.getElementById('wMean').textContent='اختر الحروف';document.querySelectorAll('.let-btn').forEach(b=>b.classList.remove('sel'));document.getElementById('wFeed').classList.remove('show')}
+function checkW(){const f=document.getElementById('wFeed');if(W[cW]){f.className='feedback show ok';f.innerHTML='<b style="color:#27AE60">🎉 أحسنت!</b><br>'+W[cW];document.getElementById('wMean').textContent=W[cW]}else{f.className='feedback show err';f.innerHTML=cW.length<2?'اختر المزيد':'<b style="color:#E74C3C">حاول مجدداً</b>'}}
+
+function makeP(n){pS=n;sS=[];const s=document.getElementById('pizza');s.innerHTML='';for(let i=0;i<n;i++){const a1=(i*360/n-90)*Math.PI/180,a2=((i+1)*360/n-90)*Math.PI/180;const x1=100+85*Math.cos(a1),y1=100+85*Math.sin(a1),x2=100+85*Math.cos(a2),y2=100+85*Math.sin(a2);const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',`M100 100L${x1} ${y1}A85 85 0 0 1${x2} ${y2}Z`);p.setAttribute('class','slice');p.onclick=function(){if(sS.includes(i)){sS=sS.filter(x=>x!==i);this.classList.remove('sel')}else{sS.push(i);this.classList.add('sel')}updF()};s.appendChild(p)}updF()}
+function updF(){document.getElementById('num').textContent=toA(sS.length);document.getElementById('den').textContent=toA(pS);const t=document.getElementById('fTxt');if(!sS.length)t.textContent='لم تختر';else if(sS.length===pS)t.textContent='كاملة = ١';else if(sS.length===pS/2)t.textContent='النصف = ½';else if(sS.length===pS/4)t.textContent='الربع = ¼';else t.textContent=toA(sS.length)+' من '+toA(pS)}
+function resetP(){sS=[];document.querySelectorAll('.slice').forEach(s=>s.classList.remove('sel'));updF()}
+
+const CI={evap:{t:'☀️ التبخر',x:'تسخن الشمس الماء فيتحول لبخار يرتفع.'},cond:{t:'☁️ التكاثف',x:'يبرد البخار ويتحول لقطرات تشكل السحب.'},prec:{t:'🌧️ التساقط',x:'تسقط القطرات مطراً أو ثلجاً.'},coll:{t:'🌊 التجمع',x:'يتجمع الماء وتبدأ الدورة مجدداً.'}};
+function showC(s,b){const i=CI[s];document.getElementById('cInfo').innerHTML='<b style="color:var(--gold)">'+i.t+'</b><br>'+i.x;document.querySelectorAll('.cyc-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active')}
+
+document.addEventListener('DOMContentLoaded',()=>{newL();makeP(8)});
+</script>
+</body>
+</html>
